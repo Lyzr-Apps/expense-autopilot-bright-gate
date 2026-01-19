@@ -25,7 +25,7 @@ import {
   Send,
   ArrowRight,
   ArrowLeft,
-  Home,
+  Home as HomeIcon,
   Clock,
   Mail,
   TrendingUp,
@@ -640,7 +640,7 @@ export default function Home() {
                 variant={currentScreen === 'dashboard' ? 'default' : 'outline'}
                 onClick={() => setCurrentScreen('dashboard')}
               >
-                <Home className="h-4 w-4 mr-2" />
+                <HomeIcon className="h-4 w-4 mr-2" />
                 Dashboard
               </Button>
               <Button
@@ -1362,7 +1362,7 @@ export default function Home() {
                 <p className="text-gray-600">Escalation email sent to manager for approval</p>
               </div>
               <Button variant="outline" onClick={() => setCurrentScreen('dashboard')}>
-                <Home className="h-4 w-4 mr-2" />
+                <HomeIcon className="h-4 w-4 mr-2" />
                 Back to Dashboard
               </Button>
             </div>
