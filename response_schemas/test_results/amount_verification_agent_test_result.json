@@ -1,0 +1,37 @@
+{
+  "agent_name": "Amount Verification Agent",
+  "agent_id": "696e2fbde1e4c42b224b21d4",
+  "test_message": "Verify this expense amount: $45.67 for lunch at Joe's Diner in New York City on Tuesday at 12:30 PM. Employee typically spends $12-20 for lunch.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-19T13:25:21.760117",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_valid": false,
+      "anomalies_detected": [
+        "Amount significantly above employee's typical lunch range"
+      ],
+      "verification_checks": {
+        "amount_reasonable": false,
+        "location_valid": true,
+        "timing_appropriate": true,
+        "pattern_normal": false
+      },
+      "risk_score": 0.75,
+      "typical_range": {
+        "min": 12.0,
+        "max": 20.0,
+        "average": 16.0
+      },
+      "recommendation": "REVIEW",
+      "reasoning": "The submitted amount ($45.67) for lunch is more than double the employee's typical range ($12-20). While the timing and location are appropriate, the unusually high expense for lunch and deviation from the employee's normal pattern warrant further review."
+    },
+    "metadata": {
+      "agent_name": "Amount Verification Agent",
+      "timestamp": "2024-06-18T15:30:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_valid\": false,\n    \"anomalies_detected\": [\n      \"Amount significantly above employee's typical lunch range\"\n    ],\n    \"verification_checks\": {\n      \"amount_reasonable\": false,\n      \"location_valid\": true,\n      \"timing_appropriate\": true,\n      \"pattern_normal\": false\n    },\n    \"risk_score\": 0.75,\n    \"typical_range\": {\n      \"min\": 12.0,\n      \"max\": 20.0,\n      \"average\": 16.0\n    },\n    \"recommendation\": \"REVIEW\",\n    \"reasoning\": \"The submitted amount ($45.67) for lunch is more than double the employee's typical range ($12-20). While the timing and location are appropriate, the unusually high expense for lunch and deviation from the employee's normal pattern warrant further review.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Amount Verification Agent\",\n    \"timestamp\": \"2024-06-18T15:30:00Z\"\n  }\n}"
+}

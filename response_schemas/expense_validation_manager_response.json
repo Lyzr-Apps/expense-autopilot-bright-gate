@@ -1,0 +1,161 @@
+{
+  "agent_name": "Expense Validation Manager",
+  "agent_id": "696e2fdbc3a33af8ef063099",
+  "agent_purpose": "manager",
+  "description": "Orchestrates the complete expense validation workflow across multiple validation agents",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "overall_validation": "string",
+      "validation_summary": {
+        "receipt_authenticity": {
+          "passed": "boolean",
+          "details": "string"
+        },
+        "policy_compliance": {
+          "passed": "boolean",
+          "details": "string"
+        },
+        "amount_verification": {
+          "passed": "boolean",
+          "details": "string"
+        }
+      },
+      "sub_agent_results": {
+        "receipt_agent": {
+          "status": "string",
+          "is_authentic": "boolean",
+          "confidence_score": "number",
+          "fraud_indicators": [
+            "string"
+          ],
+          "validation_checks": {
+            "format_valid": "boolean",
+            "fonts_consistent": "boolean",
+            "dates_logical": "boolean",
+            "totals_match": "boolean"
+          },
+          "recommendation": "string",
+          "reasoning": "string"
+        },
+        "policy_agent": {},
+        "amount_agent": {}
+      },
+      "final_recommendation": "string",
+      "workflow_stopped": "boolean",
+      "stop_reason": "string",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "overall_validation": "REJECTED",
+      "validation_summary": {
+        "receipt_authenticity": {
+          "passed": false,
+          "details": "No receipt image submitted. Receipt authenticity validation could not be performed."
+        },
+        "policy_compliance": {
+          "passed": false,
+          "details": "Policy compliance and further checks were not performed due to failure in receipt authenticity."
+        },
+        "amount_verification": {
+          "passed": false,
+          "details": "Amount verification was not performed due to early failure in the workflow."
+        }
+      },
+      "sub_agent_results": {
+        "receipt_agent": {
+          "status": "error",
+          "is_authentic": false,
+          "confidence_score": 0.0,
+          "fraud_indicators": [
+            "No receipt image submitted"
+          ],
+          "validation_checks": {
+            "format_valid": false,
+            "fonts_consistent": false,
+            "dates_logical": false,
+            "totals_match": false
+          },
+          "recommendation": "REJECT",
+          "reasoning": "No receipt image was provided for analysis, making it impossible to validate authenticity or perform any checks."
+        },
+        "policy_agent": {},
+        "amount_agent": {}
+      },
+      "final_recommendation": "REJECT",
+      "workflow_stopped": true,
+      "stop_reason": "No receipt image submitted. Cannot proceed with policy compliance or amount verification without a valid receipt.",
+      "next_steps": [
+        "Notify user to resubmit expense with a valid receipt image.",
+        "End validation workflow."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Expense Validation Manager",
+      "timestamp": "2024-06-13T23:33:43Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:31.793470",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "overall_validation": "REJECTED",
+      "validation_summary": {
+        "receipt_authenticity": {
+          "passed": false,
+          "details": "No receipt image submitted. Receipt authenticity validation could not be performed."
+        },
+        "policy_compliance": {
+          "passed": false,
+          "details": "Policy compliance and further checks were not performed due to failure in receipt authenticity."
+        },
+        "amount_verification": {
+          "passed": false,
+          "details": "Amount verification was not performed due to early failure in the workflow."
+        }
+      },
+      "sub_agent_results": {
+        "receipt_agent": {
+          "status": "error",
+          "is_authentic": false,
+          "confidence_score": 0.0,
+          "fraud_indicators": [
+            "No receipt image submitted"
+          ],
+          "validation_checks": {
+            "format_valid": false,
+            "fonts_consistent": false,
+            "dates_logical": false,
+            "totals_match": false
+          },
+          "recommendation": "REJECT",
+          "reasoning": "No receipt image was provided for analysis, making it impossible to validate authenticity or perform any checks."
+        },
+        "policy_agent": {},
+        "amount_agent": {}
+      },
+      "final_recommendation": "REJECT",
+      "workflow_stopped": true,
+      "stop_reason": "No receipt image submitted. Cannot proceed with policy compliance or amount verification without a valid receipt.",
+      "next_steps": [
+        "Notify user to resubmit expense with a valid receipt image.",
+        "End validation workflow."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Expense Validation Manager",
+      "timestamp": "2024-06-13T23:33:43Z"
+    }
+  }
+}

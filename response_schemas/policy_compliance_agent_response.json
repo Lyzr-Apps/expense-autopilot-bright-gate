@@ -1,0 +1,77 @@
+{
+  "agent_name": "Policy Compliance Agent",
+  "agent_id": "696e2fa0c3a33af8ef063092",
+  "agent_purpose": "analyzer",
+  "description": "Validates expenses against company policies and spending limits",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_compliant": "boolean",
+      "violations": [
+        "string"
+      ],
+      "policy_checks": {
+        "within_spending_limit": "boolean",
+        "eligible_expense_type": "boolean",
+        "category_rules_met": "boolean",
+        "documentation_sufficient": "boolean"
+      },
+      "applicable_policies": [
+        "any"
+      ],
+      "recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "is_compliant": false,
+      "violations": [
+        "Insufficient data provided for analysis"
+      ],
+      "policy_checks": {
+        "within_spending_limit": false,
+        "eligible_expense_type": false,
+        "category_rules_met": false,
+        "documentation_sufficient": false
+      },
+      "applicable_policies": [],
+      "recommendation": "REJECT",
+      "reasoning": "No expense details were provided. Compliance analysis requires specific expense category, amount, type, and supporting documentation."
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-12T09:37:41Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:15.782738",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "is_compliant": false,
+      "violations": [
+        "Insufficient data provided for analysis"
+      ],
+      "policy_checks": {
+        "within_spending_limit": false,
+        "eligible_expense_type": false,
+        "category_rules_met": false,
+        "documentation_sufficient": false
+      },
+      "applicable_policies": [],
+      "recommendation": "REJECT",
+      "reasoning": "No expense details were provided. Compliance analysis requires specific expense category, amount, type, and supporting documentation."
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-12T09:37:41Z"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "agent_name": "Amount Verification Agent",
+  "agent_id": "696e2fbde1e4c42b224b21d4",
+  "agent_purpose": "analyzer",
+  "description": "Detects anomalies in expense amounts based on employee patterns and context",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_valid": "boolean",
+      "anomalies_detected": [
+        "string"
+      ],
+      "verification_checks": {
+        "amount_reasonable": "boolean",
+        "location_valid": "boolean",
+        "timing_appropriate": "boolean",
+        "pattern_normal": "boolean"
+      },
+      "risk_score": "number",
+      "typical_range": {
+        "min": "number",
+        "max": "number",
+        "average": "number"
+      },
+      "recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "is_valid": false,
+      "anomalies_detected": [
+        "insufficient_data"
+      ],
+      "verification_checks": {
+        "amount_reasonable": false,
+        "location_valid": false,
+        "timing_appropriate": false,
+        "pattern_normal": false
+      },
+      "risk_score": 1.0,
+      "typical_range": {
+        "min": 0.0,
+        "max": 0.0,
+        "average": 0.0
+      },
+      "recommendation": "REJECT",
+      "reasoning": "No specific expense data provided. Analysis cannot be performed without details such as amount, category, location, and timing."
+    },
+    "metadata": {
+      "agent_name": "Amount Verification Agent",
+      "timestamp": "2024-06-14T14:19:48Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:18.895118",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "is_valid": false,
+      "anomalies_detected": [
+        "insufficient_data"
+      ],
+      "verification_checks": {
+        "amount_reasonable": false,
+        "location_valid": false,
+        "timing_appropriate": false,
+        "pattern_normal": false
+      },
+      "risk_score": 1.0,
+      "typical_range": {
+        "min": 0.0,
+        "max": 0.0,
+        "average": 0.0
+      },
+      "recommendation": "REJECT",
+      "reasoning": "No specific expense data provided. Analysis cannot be performed without details such as amount, category, location, and timing."
+    },
+    "metadata": {
+      "agent_name": "Amount Verification Agent",
+      "timestamp": "2024-06-14T14:19:48Z"
+    }
+  }
+}

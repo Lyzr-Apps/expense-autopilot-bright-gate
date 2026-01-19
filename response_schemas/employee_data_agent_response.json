@@ -1,0 +1,96 @@
+{
+  "agent_name": "Employee Data Agent",
+  "agent_id": "696e300ac3a33af8ef0630a4",
+  "agent_purpose": "analyzer",
+  "description": "Validates employee eligibility and employment status via Workday integration",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_eligible": "boolean",
+      "employee_info": {
+        "employee_id": "string",
+        "full_name": "string",
+        "department": "string",
+        "default_work_location": "string",
+        "employment_status": "string",
+        "has_restaurant_access": "boolean"
+      },
+      "eligibility_checks": {
+        "active_employment": "boolean",
+        "authorized_location": "boolean",
+        "department_approved": "boolean",
+        "benefits_active": "boolean"
+      },
+      "ineligibility_reasons": [
+        "string"
+      ],
+      "recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "is_eligible": false,
+      "employee_info": {
+        "employee_id": "",
+        "full_name": "",
+        "department": "",
+        "default_work_location": "",
+        "employment_status": "INACTIVE",
+        "has_restaurant_access": false
+      },
+      "eligibility_checks": {
+        "active_employment": false,
+        "authorized_location": false,
+        "department_approved": false,
+        "benefits_active": false
+      },
+      "ineligibility_reasons": [
+        "No sample employee data provided for analysis"
+      ],
+      "recommendation": "DENY",
+      "reasoning": "Cannot validate eligibility without employee data. Please provide sample employee records for analysis."
+    },
+    "metadata": {
+      "agent_name": "Employee Data Agent",
+      "timestamp": "2024-06-12T08:05:39Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:34.456551",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "is_eligible": false,
+      "employee_info": {
+        "employee_id": "",
+        "full_name": "",
+        "department": "",
+        "default_work_location": "",
+        "employment_status": "INACTIVE",
+        "has_restaurant_access": false
+      },
+      "eligibility_checks": {
+        "active_employment": false,
+        "authorized_location": false,
+        "department_approved": false,
+        "benefits_active": false
+      },
+      "ineligibility_reasons": [
+        "No sample employee data provided for analysis"
+      ],
+      "recommendation": "DENY",
+      "reasoning": "Cannot validate eligibility without employee data. Please provide sample employee records for analysis."
+    },
+    "metadata": {
+      "agent_name": "Employee Data Agent",
+      "timestamp": "2024-06-12T08:05:39Z"
+    }
+  }
+}

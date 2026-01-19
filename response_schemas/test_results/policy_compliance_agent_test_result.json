@@ -1,0 +1,35 @@
+{
+  "agent_name": "Policy Compliance Agent",
+  "agent_id": "696e2fa0c3a33af8ef063092",
+  "test_message": "Validate this expense against company policy: Category: Meals & Entertainment, Amount: $85.50, Date: 2024-01-15, Description: Client dinner at upscale restaurant, Number of attendees: 3",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-19T13:25:17.095488",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_compliant": true,
+      "violations": [],
+      "policy_checks": {
+        "within_spending_limit": true,
+        "eligible_expense_type": true,
+        "category_rules_met": true,
+        "documentation_sufficient": true
+      },
+      "applicable_policies": [
+        "Meals & Entertainment Spending Limit Policy",
+        "Eligible Expense Types Policy",
+        "Attendee Documentation Requirement",
+        "Itemized Receipt Requirement"
+      ],
+      "recommendation": "APPROVE",
+      "reasoning": "The expense is within the typical spending limit for Meals & Entertainment, the expense type is eligible, three attendees are documented as required, and the description suggests a legitimate business purpose. All category-specific rules and documentation requirements appear met."
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-18T01:29:20Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_compliant\": true,\n    \"violations\": [],\n    \"policy_checks\": {\n      \"within_spending_limit\": true,\n      \"eligible_expense_type\": true,\n      \"category_rules_met\": true,\n      \"documentation_sufficient\": true\n    },\n    \"applicable_policies\": [\n      \"Meals & Entertainment Spending Limit Policy\",\n      \"Eligible Expense Types Policy\",\n      \"Attendee Documentation Requirement\",\n      \"Itemized Receipt Requirement\"\n    ],\n    \"recommendation\": \"APPROVE\",\n    \"reasoning\": \"The expense is within the typical spending limit for Meals & Entertainment, the expense type is eligible, three attendees are documented as required, and the description suggests a legitimate business purpose. All category-specific rules and documentation requirements appear met.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Policy Compliance Agent\",\n    \"timestamp\": \"2024-06-18T01:29:20Z\"\n  }\n}"
+}

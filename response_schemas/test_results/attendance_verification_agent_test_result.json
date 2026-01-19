@@ -1,0 +1,36 @@
+{
+  "agent_name": "Attendance Verification Agent",
+  "agent_id": "696e302dc3a33af8ef0630a8",
+  "test_message": "Verify attendance for expense: Employee ID: EMP001, Expense Date: 2024-01-15, Expense Time: 12:30 PM, Expense Location: Seattle. Check if employee was working that day and if location matches.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-19T13:25:47.268300",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "attendance_verified": true,
+      "attendance_details": {
+        "date": "2024-01-15",
+        "was_working": true,
+        "attendance_status": "PRESENT",
+        "clock_in_time": "09:00",
+        "clock_out_time": "17:00",
+        "location": "Seattle"
+      },
+      "schedule_alignment": {
+        "expense_during_work_hours": true,
+        "location_matches": true,
+        "date_valid": true
+      },
+      "discrepancies": [],
+      "recommendation": "APPROVE",
+      "reasoning": "Employee was present and working in Seattle on the expense date and time. Expense time is within work hours and location matches attendance record."
+    },
+    "metadata": {
+      "agent_name": "Attendance Verification Agent",
+      "timestamp": "2024-06-16T07:33:58Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"attendance_verified\": true,\n    \"attendance_details\": {\n      \"date\": \"2024-01-15\",\n      \"was_working\": true,\n      \"attendance_status\": \"PRESENT\",\n      \"clock_in_time\": \"09:00\",\n      \"clock_out_time\": \"17:00\",\n      \"location\": \"Seattle\"\n    },\n    \"schedule_alignment\": {\n      \"expense_during_work_hours\": true,\n      \"location_matches\": true,\n      \"date_valid\": true\n    },\n    \"discrepancies\": [],\n    \"recommendation\": \"APPROVE\",\n    \"reasoning\": \"Employee was present and working in Seattle on the expense date and time. Expense time is within work hours and location matches attendance record.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Attendance Verification Agent\",\n    \"timestamp\": \"2024-06-16T07:33:58Z\"\n  }\n}"
+}

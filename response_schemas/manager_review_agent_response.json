@@ -1,0 +1,95 @@
+{
+  "agent_name": "Manager Review Agent",
+  "agent_id": "696e304ec3a33af8ef0630b0",
+  "agent_purpose": "assistant",
+  "description": "Handles manager escalations via Gmail for approval workflows",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "escalation_initiated": "boolean",
+      "email_sent": "boolean",
+      "email_details": {
+        "to": "string",
+        "subject": "string",
+        "sent_at": "string"
+      },
+      "escalation_info": {
+        "expense_id": "string",
+        "employee_name": "string",
+        "amount": "number",
+        "reason_for_escalation": "string",
+        "manager_name": "string"
+      },
+      "approval_status": "string",
+      "next_steps": [
+        "string"
+      ],
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "escalation_initiated": true,
+      "email_sent": true,
+      "email_details": {
+        "to": "manager_email@company.com",
+        "subject": "Expense Approval Required: Expense ID 12345 for John Smith",
+        "sent_at": "2024-06-12T10:30:00Z"
+      },
+      "escalation_info": {
+        "expense_id": "12345",
+        "employee_name": "John Smith",
+        "amount": 1250.0,
+        "reason_for_escalation": "Expense amount exceeds standard approval threshold. Receipt and policy checks completed, but manager review required.",
+        "manager_name": "Jane Doe"
+      },
+      "approval_status": "PENDING",
+      "next_steps": [
+        "Await manager response for approval or rejection.",
+        "Update expense record based on manager's decision."
+      ],
+      "reasoning": "Expense requires additional approval due to the amount exceeding the set threshold. Manager review ensures compliance and proper oversight."
+    },
+    "metadata": {
+      "agent_name": "Manager Review Agent",
+      "timestamp": "2024-06-12T10:30:01Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:42.591925",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "escalation_initiated": true,
+      "email_sent": true,
+      "email_details": {
+        "to": "manager_email@company.com",
+        "subject": "Expense Approval Required: Expense ID 12345 for John Smith",
+        "sent_at": "2024-06-12T10:30:00Z"
+      },
+      "escalation_info": {
+        "expense_id": "12345",
+        "employee_name": "John Smith",
+        "amount": 1250.0,
+        "reason_for_escalation": "Expense amount exceeds standard approval threshold. Receipt and policy checks completed, but manager review required.",
+        "manager_name": "Jane Doe"
+      },
+      "approval_status": "PENDING",
+      "next_steps": [
+        "Await manager response for approval or rejection.",
+        "Update expense record based on manager's decision."
+      ],
+      "reasoning": "Expense requires additional approval due to the amount exceeding the set threshold. Manager review ensures compliance and proper oversight."
+    },
+    "metadata": {
+      "agent_name": "Manager Review Agent",
+      "timestamp": "2024-06-12T10:30:01Z"
+    }
+  }
+}

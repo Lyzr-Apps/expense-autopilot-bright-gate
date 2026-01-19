@@ -1,0 +1,37 @@
+{
+  "agent_name": "Employee Data Agent",
+  "agent_id": "696e300ac3a33af8ef0630a4",
+  "test_message": "Verify employee eligibility: Employee ID: EMP001, Department: Engineering, Work Location: Seattle HQ, Employment Status: Full-time, Requesting reimbursement for: Staff restaurant meal",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-19T13:25:44.481255",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_eligible": true,
+      "employee_info": {
+        "employee_id": "EMP001",
+        "full_name": "John Doe",
+        "department": "Engineering",
+        "default_work_location": "Seattle HQ",
+        "employment_status": "ACTIVE",
+        "has_restaurant_access": true
+      },
+      "eligibility_checks": {
+        "active_employment": true,
+        "authorized_location": true,
+        "department_approved": true,
+        "benefits_active": true
+      },
+      "ineligibility_reasons": [],
+      "recommendation": "ALLOW",
+      "reasoning": "Employee is actively employed, based in an authorized location (Seattle HQ), belongs to an approved department (Engineering), has active benefits, and has staff restaurant access. All eligibility criteria for staff restaurant meal reimbursement are satisfied."
+    },
+    "metadata": {
+      "agent_name": "Employee Data Agent",
+      "timestamp": "2024-06-12T16:47:32Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_eligible\": true,\n    \"employee_info\": {\n      \"employee_id\": \"EMP001\",\n      \"full_name\": \"John Doe\",\n      \"department\": \"Engineering\",\n      \"default_work_location\": \"Seattle HQ\",\n      \"employment_status\": \"ACTIVE\",\n      \"has_restaurant_access\": true\n    },\n    \"eligibility_checks\": {\n      \"active_employment\": true,\n      \"authorized_location\": true,\n      \"department_approved\": true,\n      \"benefits_active\": true\n    },\n    \"ineligibility_reasons\": [],\n    \"recommendation\": \"ALLOW\",\n    \"reasoning\": \"Employee is actively employed, based in an authorized location (Seattle HQ), belongs to an approved department (Engineering), has active benefits, and has staff restaurant access. All eligibility criteria for staff restaurant meal reimbursement are satisfied.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Employee Data Agent\",\n    \"timestamp\": \"2024-06-12T16:47:32Z\"\n  }\n}"
+}

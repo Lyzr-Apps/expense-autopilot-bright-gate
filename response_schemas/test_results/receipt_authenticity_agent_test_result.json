@@ -1,0 +1,34 @@
+{
+  "agent_name": "Receipt Authenticity Agent",
+  "agent_id": "696e2f80e1e4c42b224b21c0",
+  "test_message": "Analyze this receipt for authenticity: Restaurant receipt from Joe's Diner, dated 2024-01-15, total $45.67, payment via credit card ending in 4532. Check for signs of manipulation or falsification.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-19T13:25:13.257868",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_authentic": false,
+      "confidence_score": 0.6,
+      "fraud_indicators": [
+        "Receipt image not provided for pixel-level analysis",
+        "Limited validation on structure, fonts, and calculations",
+        "Unable to confirm business header, tax info, or subtotal matches"
+      ],
+      "validation_checks": {
+        "format_valid": false,
+        "fonts_consistent": false,
+        "dates_logical": true,
+        "totals_match": false
+      },
+      "recommendation": "REVIEW",
+      "reasoning": "Insufficient data: Only text details are provided. Authenticity cannot be visually verified for font consistency, image manipulation, or proper receipt formatting without an actual image. The date and amount appear logical, but critical validation checks (business information, font uniformity, and mathematical accuracy) cannot be completed. Recommend reviewing the original image for proper analysis."
+    },
+    "metadata": {
+      "agent_name": "Receipt Authenticity Agent",
+      "timestamp": "2024-06-13T16:51:41Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_authentic\": false,\n    \"confidence_score\": 0.6,\n    \"fraud_indicators\": [\n      \"Receipt image not provided for pixel-level analysis\",\n      \"Limited validation on structure, fonts, and calculations\",\n      \"Unable to confirm business header, tax info, or subtotal matches\"\n    ],\n    \"validation_checks\": {\n      \"format_valid\": false,\n      \"fonts_consistent\": false,\n      \"dates_logical\": true,\n      \"totals_match\": false\n    },\n    \"recommendation\": \"REVIEW\",\n    \"reasoning\": \"Insufficient data: Only text details are provided. Authenticity cannot be visually verified for font consistency, image manipulation, or proper receipt formatting without an actual image. The date and amount appear logical, but critical validation checks (business information, font uniformity, and mathematical accuracy) cannot be completed. Recommend reviewing the original image for proper analysis.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Receipt Authenticity Agent\",\n    \"timestamp\": \"2024-06-13T16:51:41Z\"\n  }\n}"
+}

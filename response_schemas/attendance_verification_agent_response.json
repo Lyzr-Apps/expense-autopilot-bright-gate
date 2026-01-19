@@ -1,0 +1,93 @@
+{
+  "agent_name": "Attendance Verification Agent",
+  "agent_id": "696e302dc3a33af8ef0630a8",
+  "agent_purpose": "analyzer",
+  "description": "Verifies employee attendance and location via SAP SuccessFactors integration",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "attendance_verified": "boolean",
+      "attendance_details": {
+        "date": "string",
+        "was_working": "boolean",
+        "attendance_status": "string",
+        "clock_in_time": "null",
+        "clock_out_time": "null",
+        "location": "string"
+      },
+      "schedule_alignment": {
+        "expense_during_work_hours": "boolean",
+        "location_matches": "boolean",
+        "date_valid": "boolean"
+      },
+      "discrepancies": [
+        "string"
+      ],
+      "recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "attendance_verified": false,
+      "attendance_details": {
+        "date": "YYYY-MM-DD",
+        "was_working": false,
+        "attendance_status": "ABSENT",
+        "clock_in_time": null,
+        "clock_out_time": null,
+        "location": ""
+      },
+      "schedule_alignment": {
+        "expense_during_work_hours": false,
+        "location_matches": false,
+        "date_valid": false
+      },
+      "discrepancies": [
+        "No specific sample data provided for analysis. Unable to retrieve or validate attendance."
+      ],
+      "recommendation": "REJECT",
+      "reasoning": "Sample data was requested for testing, but no specific date or employee information was provided for attendance validation."
+    },
+    "metadata": {
+      "agent_name": "Attendance Verification Agent",
+      "timestamp": "2024-06-19T08:22:04Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:37.277331",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "attendance_verified": false,
+      "attendance_details": {
+        "date": "YYYY-MM-DD",
+        "was_working": false,
+        "attendance_status": "ABSENT",
+        "clock_in_time": null,
+        "clock_out_time": null,
+        "location": ""
+      },
+      "schedule_alignment": {
+        "expense_during_work_hours": false,
+        "location_matches": false,
+        "date_valid": false
+      },
+      "discrepancies": [
+        "No specific sample data provided for analysis. Unable to retrieve or validate attendance."
+      ],
+      "recommendation": "REJECT",
+      "reasoning": "Sample data was requested for testing, but no specific date or employee information was provided for attendance validation."
+    },
+    "metadata": {
+      "agent_name": "Attendance Verification Agent",
+      "timestamp": "2024-06-19T08:22:04Z"
+    }
+  }
+}

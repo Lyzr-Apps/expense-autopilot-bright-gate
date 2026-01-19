@@ -1,0 +1,82 @@
+{
+  "workflow_created": true,
+  "agents_created": 7,
+  "total_agents": 7,
+  "agents": [
+    {
+      "name": "Receipt Authenticity Agent",
+      "agent_id": "696e2f80e1e4c42b224b21c0",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "name": "Policy Compliance Agent",
+      "agent_id": "696e2fa0c3a33af8ef063092",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true,
+      "knowledge_base": {
+        "rag_id": "696e2f90c789f3775821d535",
+        "rag_name": "expensepolicydocumentsru1x"
+      }
+    },
+    {
+      "name": "Amount Verification Agent",
+      "agent_id": "696e2fbde1e4c42b224b21d4",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "name": "Expense Validation Manager",
+      "agent_id": "696e2fdbc3a33af8ef063099",
+      "type": "Manager",
+      "status": "created",
+      "schema_saved": true,
+      "managed_agents": [
+        "696e2f80e1e4c42b224b21c0",
+        "696e2fa0c3a33af8ef063092",
+        "696e2fbde1e4c42b224b21d4"
+      ]
+    },
+    {
+      "name": "Employee Data Agent",
+      "agent_id": "696e300ac3a33af8ef0630a4",
+      "type": "Independent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "name": "Attendance Verification Agent",
+      "agent_id": "696e302dc3a33af8ef0630a8",
+      "type": "Independent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "name": "Manager Review Agent",
+      "agent_id": "696e304ec3a33af8ef0630b0",
+      "type": "Independent",
+      "status": "created",
+      "schema_saved": true,
+      "tools": ["gmail"]
+    }
+  ],
+  "response_schemas_saved": 7,
+  "knowledge_bases": [
+    {
+      "name": "Expense Policy Documents",
+      "rag_id": "696e2f90c789f3775821d535",
+      "collection_name": "expensepolicydocumentsru1x",
+      "linked_to_agent": "Policy Compliance Agent"
+    }
+  ],
+  "workflow_summary": {
+    "manager_agents": 1,
+    "sub_agents": 3,
+    "independent_agents": 3,
+    "agents_with_kb": 1,
+    "agents_with_tools": 1
+  }
+}

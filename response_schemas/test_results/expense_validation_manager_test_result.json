@@ -1,0 +1,60 @@
+{
+  "agent_name": "Expense Validation Manager",
+  "agent_id": "696e2fdbc3a33af8ef063099",
+  "test_message": "Process expense validation for: Receipt image from Coffee Shop, Amount: $8.50, Category: Meals, Date: 2024-01-15, Employee ID: EMP001, Location: Seattle office",
+  "expected_purpose": "manager",
+  "timestamp": "2026-01-19T13:25:40.731326",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "overall_validation": "REQUIRES_REVIEW",
+      "validation_summary": {
+        "receipt_authenticity": {
+          "passed": false,
+          "details": "Receipt image is required for authenticity validation. No image was provided, so the check cannot be completed."
+        },
+        "policy_compliance": {
+          "passed": false,
+          "details": "Policy compliance check not performed due to failed receipt authenticity check."
+        },
+        "amount_verification": {
+          "passed": false,
+          "details": "Amount verification not performed due to failed receipt authenticity check."
+        }
+      },
+      "sub_agent_results": {
+        "receipt_agent": {
+          "is_authentic": false,
+          "confidence_score": 0.0,
+          "fraud_indicators": [
+            "No receipt image provided"
+          ],
+          "validation_checks": {
+            "format_valid": false,
+            "fonts_consistent": false,
+            "dates_logical": false,
+            "totals_match": false
+          },
+          "recommendation": "REVIEW",
+          "reasoning": "Receipt image is required for validation. No image was attached, so authenticity cannot be assessed."
+        },
+        "policy_agent": {},
+        "amount_agent": {}
+      },
+      "final_recommendation": "ESCALATE_TO_MANAGER",
+      "workflow_stopped": true,
+      "stop_reason": "No receipt image provided for authenticity check. Validation workflow halted.",
+      "next_steps": [
+        "Request receipt image from employee.",
+        "Escalate to manager for review if image cannot be provided."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Expense Validation Manager",
+      "timestamp": "2024-06-18T10:54:39Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"overall_validation\": \"REQUIRES_REVIEW\",\n    \"validation_summary\": {\n      \"receipt_authenticity\": {\n        \"passed\": false,\n        \"details\": \"Receipt image is required for authenticity validation. No image was provided, so the check cannot be completed.\"\n      },\n      \"policy_compliance\": {\n        \"passed\": false,\n        \"details\": \"Policy compliance check not performed due to failed receipt authenticity check.\"\n      },\n      \"amount_verification\": {\n        \"passed\": false,\n        \"details\": \"Amount verification not performed due to failed receipt authenticity check.\"\n      }\n    },\n    \"sub_agent_results\": {\n      \"receipt_agent\": {\n        \"is_authentic\": false,\n        \"confidence_score\": 0.0,\n        \"fraud_indicators\": [\"No receipt image provided\"],\n        \"validation_checks\": {\n          \"format_valid\": false,\n          \"fonts_consistent\": false,\n          \"dates_logical\": false,\n          \"totals_match\": false\n        },\n        \"recommendation\": \"REVIEW\",\n        \"reasoning\": \"Receipt image is required for validation. No image was attached, so authenticity cannot be assessed.\"\n      },\n      \"policy_agent\": {},\n      \"amount_agent\": {}\n    },\n    \"final_recommendation\": \"ESCALATE_TO_MANAGER\",\n    \"workflow_stopped\": true,\n    \"stop_reason\": \"No receipt image provided for authenticity check. Validation workflow halted.\",\n    \"next_steps\": [\n      \"Request receipt image from employee.\",\n      \"Escalate to manager for review if image cannot be provided.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Expense Validation Manager\",\n    \"timestamp\": \"2024-06-18T10:54:39Z\"\n  }\n}"
+}

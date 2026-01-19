@@ -1,0 +1,135 @@
+{
+  "workflow_name": "Expense Management Validation System",
+  "workflow_id": "expense_validation_workflow_001",
+  "created_at": "2026-01-19",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Expense Submission Input",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 300}
+    },
+    {
+      "id": "expense_manager",
+      "type": "Agent",
+      "label": "Expense Validation Manager",
+      "nodeCategory": "agent",
+      "agent_id": "696e2fdbc3a33af8ef063099",
+      "agent_type": "Manager",
+      "position": {"x": 300, "y": 300}
+    },
+    {
+      "id": "receipt_agent",
+      "type": "Agent",
+      "label": "Receipt Authenticity Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e2f80e1e4c42b224b21c0",
+      "agent_type": "Sub-Agent",
+      "position": {"x": 300, "y": 450}
+    },
+    {
+      "id": "policy_agent",
+      "type": "Agent",
+      "label": "Policy Compliance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e2fa0c3a33af8ef063092",
+      "agent_type": "Sub-Agent",
+      "position": {"x": 450, "y": 450}
+    },
+    {
+      "id": "amount_agent",
+      "type": "Agent",
+      "label": "Amount Verification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e2fbde1e4c42b224b21d4",
+      "agent_type": "Sub-Agent",
+      "position": {"x": 600, "y": 450}
+    },
+    {
+      "id": "employee_agent",
+      "type": "Agent",
+      "label": "Employee Data Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e300ac3a33af8ef0630a4",
+      "agent_type": "Independent",
+      "position": {"x": 550, "y": 300}
+    },
+    {
+      "id": "attendance_agent",
+      "type": "Agent",
+      "label": "Attendance Verification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e302dc3a33af8ef0630a8",
+      "agent_type": "Independent",
+      "position": {"x": 750, "y": 300}
+    },
+    {
+      "id": "manager_review_agent",
+      "type": "Agent",
+      "label": "Manager Review Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696e304ec3a33af8ef0630b0",
+      "agent_type": "Independent",
+      "position": {"x": 950, "y": 300}
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Validation Results",
+      "nodeCategory": "end",
+      "position": {"x": 1150, "y": 300}
+    }
+  ],
+  "edges": [
+    {"source": "input_node", "target": "expense_manager", "label": "Submit Expense"},
+    {"source": "expense_manager", "target": "receipt_agent", "label": "Validate Receipt"},
+    {"source": "expense_manager", "target": "policy_agent", "label": "Check Policy"},
+    {"source": "expense_manager", "target": "amount_agent", "label": "Verify Amount"},
+    {"source": "expense_manager", "target": "employee_agent", "label": "Verify Employee"},
+    {"source": "employee_agent", "target": "attendance_agent", "label": "Check Attendance"},
+    {"source": "attendance_agent", "target": "manager_review_agent", "label": "Escalate if Needed"},
+    {"source": "manager_review_agent", "target": "output_node", "label": "Final Decision"}
+  ],
+  "agents_summary": {
+    "total_agents": 7,
+    "manager_agents": [
+      {
+        "name": "Expense Validation Manager",
+        "agent_id": "696e2fdbc3a33af8ef063099",
+        "manages": [
+          "Receipt Authenticity Agent",
+          "Policy Compliance Agent",
+          "Amount Verification Agent"
+        ]
+      }
+    ],
+    "sub_agents": [
+      {"name": "Receipt Authenticity Agent", "agent_id": "696e2f80e1e4c42b224b21c0"},
+      {"name": "Policy Compliance Agent", "agent_id": "696e2fa0c3a33af8ef063092"},
+      {"name": "Amount Verification Agent", "agent_id": "696e2fbde1e4c42b224b21d4"}
+    ],
+    "independent_agents": [
+      {"name": "Employee Data Agent", "agent_id": "696e300ac3a33af8ef0630a4"},
+      {"name": "Attendance Verification Agent", "agent_id": "696e302dc3a33af8ef0630a8"},
+      {"name": "Manager Review Agent", "agent_id": "696e304ec3a33af8ef0630b0"}
+    ]
+  },
+  "integrations": {
+    "knowledge_bases": [
+      {
+        "name": "Expense Policy Documents",
+        "rag_id": "696e2f90c789f3775821d535",
+        "collection_name": "expensepolicydocumentsru1x",
+        "used_by": "Policy Compliance Agent"
+      }
+    ],
+    "external_tools": [
+      {
+        "tool": "gmail",
+        "actions": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"],
+        "used_by": "Manager Review Agent"
+      }
+    ]
+  }
+}

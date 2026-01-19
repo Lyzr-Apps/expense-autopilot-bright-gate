@@ -1,0 +1,75 @@
+{
+  "agent_name": "Receipt Authenticity Agent",
+  "agent_id": "696e2f80e1e4c42b224b21c0",
+  "agent_purpose": "analyzer",
+  "description": "Fraud detection agent that analyzes receipt images for authenticity and manipulation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_authentic": "boolean",
+      "confidence_score": "number",
+      "fraud_indicators": [
+        "string"
+      ],
+      "validation_checks": {
+        "format_valid": "boolean",
+        "fonts_consistent": "boolean",
+        "dates_logical": "boolean",
+        "totals_match": "boolean"
+      },
+      "recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "is_authentic": false,
+      "confidence_score": 0.0,
+      "fraud_indicators": [
+        "No receipt image or data provided for analysis"
+      ],
+      "validation_checks": {
+        "format_valid": false,
+        "fonts_consistent": false,
+        "dates_logical": false,
+        "totals_match": false
+      },
+      "recommendation": "REJECT",
+      "reasoning": "No receipt image or structured receipt data was provided, so authenticity analysis cannot be performed."
+    },
+    "metadata": {
+      "agent_name": "Receipt Authenticity Agent",
+      "timestamp": "2024-06-14T07:07:14Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T13:27:12.628566",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "is_authentic": false,
+      "confidence_score": 0.0,
+      "fraud_indicators": [
+        "No receipt image or data provided for analysis"
+      ],
+      "validation_checks": {
+        "format_valid": false,
+        "fonts_consistent": false,
+        "dates_logical": false,
+        "totals_match": false
+      },
+      "recommendation": "REJECT",
+      "reasoning": "No receipt image or structured receipt data was provided, so authenticity analysis cannot be performed."
+    },
+    "metadata": {
+      "agent_name": "Receipt Authenticity Agent",
+      "timestamp": "2024-06-14T07:07:14Z"
+    }
+  }
+}
